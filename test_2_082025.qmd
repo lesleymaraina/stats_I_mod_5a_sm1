@@ -1,0 +1,255 @@
+---
+title: 'Introduction to Analysis of Variance [ANOVA]'
+author: "<br><br><span style='font-size:22px;'><strong>Lesley Chapman Hannah, Ph.D., M.S.</strong><br>College of Graduate Studies<br>Northeast Ohio Medical University</span>"
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    chalkboard: true
+    transition: fade
+    incremental: false
+    code-fold: false
+    code-line-numbers: true
+execute:
+  echo: true
+  warning: false
+  message: false
+editor: visual
+---
+
+```{=html}
+<style>
+.reveal h1, .reveal h2 { color: #2C7BE5; }
+.reveal p, .reveal li { font-size: 0.86em; }
+.small { font-size: 0.72em; }
+.script { font-size: 0.74em; border-left: 5px solid #2C7BE5; padding-left: 0.8em; }
+.callout { border-left: 6px solid #2C7BE5; padding-left: 0.8em; }
+</style>
+```
+
+```{r setup, include=FALSE}
+library(tidyverse)
+library(broom)
+
+theme_set(
+  theme_minimal(base_size = 16) +
+    theme(
+      plot.title = element_text(face = "bold"),
+      plot.subtitle = element_text(size = 12),
+      panel.grid.minor = element_blank(),
+      axis.text.x = element_text(angle = 20, hjust = 1)
+    )
+)
+
+set.seed(2026)
+```
+
+### Learning Objectives
+
+-   define and explain the purpose of ANOVA
+
+-   describe null and alternative hypotheses tested by ANOVA
+
+-   understand how variance is explain by ANOVA
+
+-   understand primary assumptions underlying ANOVA
+
+------------------------------------------------------------------------
+
+### ANOVA : Definition
+
+<br> <br> <br>
+
+::: {style="background-color:#e6f3ff; padding:1em; border-radius:6px; border:1px solid #4a90e2;"}
+<p align="center"><strong>ANOVA (Analysis of Variance)</strong></p>
+
+-   statistical method that determines whether there is a significant difference between the means of two or more groups$^1$
+-   test for evaluating the effect of categorical independent variables on a continuous outcome variable
+:::
+
+------------------------------------------------------------------------
+
+### ANOVA : null and alternative hypotheses
+
+<br> <br> <br>
+
+::: {style="background-color:#e6f3ff; padding:1em; border-radius:6px; border:1px solid #4a90e2;"}
+**Null hypothesis (H₀)**: all group means are equal
+
+$$
+\mu_1 = \mu_2 = \mu_3 = \cdots = \mu_k
+$$ **Alternative hypothesis (**$H_A$): at least two of the group means $\mu$ are different from each other
+:::
+
+------------------------------------------------------------------------
+
+### ANOVA Sum of Squares Decomposition
+
+**ANOVA sum of squares decomposition** : total variation in the data can be separated into two parts:
+
+$$
+\color{#1f77b4}{\sum_{i=1}^{K}\sum_{j=1}^{n_i}(y_{ij}-\bar{y})^2}
+=
+\color{#ff7f0e}{\sum_{i=1}^{K}n_i(\bar{y}_i-\bar{y})^2}
++
+\color{#2ca02c}{\sum_{i=1}^{K}\sum_{j=1}^{n_i}(y_{ij}-\bar{y}_i)^2}
+$$
+
+[<strong>Total Sum of Squares (SST)</strong>]{style="color:#1f77b4"}: measures total variability
+
+[<strong>Between-Groups Sum of Squares (SSB)</strong>]{style="color:#ff7f0e"}: measures variability among group means
+
+[<strong>Within-Groups Sum of Squares (SSW)</strong>]{style="color:#2ca02c"}: measures variability within each group
+
+------------------------------------------------------------------------
+
+### ANOVA: F-statistic
+
+$$
+\color{#1f77b4}{\sum_{i=1}^{K}\sum_{j=1}^{n_i}(y_{ij}-\bar{y})^2}
+=
+\color{#ff7f0e}{\sum_{i=1}^{K}n_i(\bar{y}_i-\bar{y})^2}
++
+\color{#2ca02c}{\sum_{i=1}^{K}\sum_{j=1}^{n_i}(y_{ij}-\bar{y}_i)^2}
+$$ **F-statistic**: metric used to compare the two sources of variation \[between group variation vs variability within groups\]
+
+**Large F-statistic**:
+
+if the [between group variation]{style="color:#ff7f0e"} is sufficiently larger than the [within-group variation]{style="color:#2ca02c"} $\rightarrow$ F-test indicates that at least one group mean differs from the others
+
+**Small F-statistic**:
+
+if the [between groups variation]{style="color:#ff7f0e"} is approximately equal or smaller than the [within-group variation]{style="color:#2ca02c"} $\rightarrow$ difference is probably due to chance
+
+------------------------------------------------------------------------
+
+### Interpreting an ANOVA
+
+ANOVA produces three quantities:
+
+-   **F statistic**: compares explained variation with unexplained variation
+-   **p-value**: probability of observing an F statistic this large if every population mean were actually equal
+-   **Significance level (α)**: commonly 0.05 and used as the decision threshold
+
+Note:
+
+-   p-value is less than α : conclude that at least one population mean differs
+
+-   ANOVA does **not** identify which groups differ
+
+------------------------------------------------------------------------
+
+### ANOVA Model Assumptions
+
+::: {style="font-size:0.8em"}
+ANOVA compares the means of several groups and to ensure the results are reliable, it relies on three main assumptions:
+
+1.  **normality**: observations in group i are assumed to come from a normal distribution
+
+$$
+y_{ij} \sim N(\mu_i, \sigma^2)
+$$
+
+-   mean $\mu_i$
+
+-   common variance $\sigma^2$
+:::
+
+------------------------------------------------------------------------
+
+### ANOVA Model Assumptions
+
+::: {style="font-size:0.6em"}
+ANOVA compares the means of several groups and to ensure the results are reliable, it relies on three main assumptions:
+
+2.  **equal (constant) variance**: each group is assumed to have the same population variance
+
+-   ANOVA combines the variability from all groups into a single estimate of the variance \[pooled variance\]
+-   if one group is much more variable than the others $\rightarrow$ pooled estimate may be misleading which could affect the validity of the F-test
+
+3.  **independence**: observations should be independent of one another
+
+-   observations within a group do not influence each other
+-   observations from different groups are also independent
+
+Example: repeated measurements on the same person
+:::
+
+------------------------------------------------------------------------
+
+### Where ANOVA Fits in the Statistical Landscape
+
+-   t-test, analysis of variance (ANOVA) statistical methods for testing hypotheses and examining relationships within data
+
+-   each method is designed to address different research questions depending on the type of outcome variable as well as the number and type of predictors
+
+-   understanding the similarities and distinctions among these methods is helpful for selecting the best analytical approach for a research questions
+
+------------------------------------------------------------------------
+
+### Where ANOVA Fits in the Statistical Landscape
+
+::: {style="font-size:0.6em"}
+| Feature | t-test | ANOVA | Regression |
+|:----------------|:----------------|:----------------|:--------------------|
+| **Primary purpose** | Compare the means of two groups | Compare the means of two or more groups | Model the relationship between one or more predictors and an outcome |
+| **Outcome (dependent) variable** | Continuous | Continuous | Usually continuous (linear regression), but extensions accommodate categorical, count, or time-to-event outcomes |
+| **Independent variables** | One categorical variable with two groups | One or more categorical variables; some models include covariates | One or more continuous and/or categorical variables |
+:::
+
+------------------------------------------------------------------------
+
+### Where ANOVA Fits in the Statistical Landscape
+
+::: {style="font-size:0.6em"}
+| Feature | t-test | ANOVA | Regression |
+|:----------------|:----------------|:----------------|:--------------------|
+| **Research question** | Do two groups differ? | Do two or more groups differ? | How do one or more predictors influence an outcome? |
+| **Main test statistic** | t-statistic | F-statistic | Regression coefficients (β) |
+| **Null hypothesis** | Two group means are equal | All group means are equal | Predictor coefficients equal zero (no association with the outcome) |
+:::
+
+------------------------------------------------------------------------
+
+### Classification of ANOVA Methods
+
+ANOVA methods are classified according to:
+
+1.  number of explanatory variables \[factors\] being studied \[one-way and two-way ANOVA\]
+
+2.  number of response variables being analyzed \[univariate and multivariate ANOVA\]
+
+------------------------------------------------------------------------
+
+### Classification of ANOVA Methods
+
+::: {style="font-size:0.6em"}
+| Classification | Meaning |
+|:---------------------|:-------------------------------------------------|
+| **One-way ANOVA** | One categorical factor and one response variable |
+| **Two-way ANOVA** | Two categorical factors and one response variable, allowing the effects of each factor and their interaction to be examined |
+| **Univariate ANOVA** | Any ANOVA with a single response variable \[i.e.: one-way, two-way, three-way ANOVA\] |
+| **Multivariate ANOVA (MANOVA)** | An extension of ANOVA that analyzes two or more response variables simultaneously |
+:::
+
+------------------------------------------------------------------------
+
+### Summary
+
+::: {style="font-size:0.6em"}
+-   introduced analysis of variance \[ANOVA\] as a statistical method for evaluating whether the means of two or more groups differ
+
+-   discussed the overall null and alternative hypotheses that ANOVA evaluates
+
+-   compared ANOVA to other statistical tests \[i.e.: t-tests\]
+
+-   discussed underlying concepts of ANOVA: total variability observed in a dataset can be partitioned into variation attributable to differences among group means and variation that can occur within groups
+
+-   introduced the assumptions required for valid inference and placed ANOVA within the broader family of statistical methods
+:::
+
+------------------------------------------------------------------------
+
+## References
+
+1.  Kao, L. S. & Green, C. E. Analysis of variance: Is there a difference in means and what does it mean? J. Surg. Res. 144, 158–170 (2008).
